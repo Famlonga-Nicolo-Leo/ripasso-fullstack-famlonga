@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Gioco } from '../models/gioco'; // <-- Controlla che il percorso punti al tuo file del modello creato nella Sez. 4!
+import { Gioco } from '../models/gioco'; // <-- Controlla che punti al tuo file del modello!
 
 @Injectable({ providedIn: 'root' })
 export class GiocoService {
@@ -11,6 +11,10 @@ export class GiocoService {
   getGiochi(): Observable<Gioco[]> {
     return this.http.get<Gioco[]>(this.url);
   }
-  // getGioco(id) lo aggiungerai nella sezione 7,
-  // creaOrdine(...) nella sezione 8
+
+  getGioco(id: number): Observable<Gioco> {
+    return this.http.get<Gioco>(`${this.url}/${id}`);
+  }
+
+  // creaOrdine(...) lo aggiungerai nella sezione 8
 }
