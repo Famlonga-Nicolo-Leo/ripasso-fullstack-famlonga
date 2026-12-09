@@ -1,0 +1,16 @@
+@if (loading()) {
+  <p>Caricamento…</p>
+} @else if (errore()) {
+  <p>{{ errore() }}</p>
+} @else {
+  @for (p of giochi(); track p.id) {
+    <div class="card">
+      <h3>{{ p.nome }}</h3>
+      <p>Prezzo (IVA inclusa): {{ p.prezzo_ivato | currency:'EUR' }}</p>
+      <a [routerLink]="['/gioco', p.id]">Vedi dettaglio</a>
+      
+      <!-- Aggiungi il bottone qui dentro -->
+      <button (click)="cart.aggiungi(p)">Aggiungi al carrello</button>
+    </div>
+  } @empty { <p>Nessun gioco</p> }
+}
