@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
 import { GiocoService } from '../services/gioco-service'; // controlla il percorso
 import { Gioco } from '../models/gioco'; // controlla il percorso
+import { CartService } from '/workspaces/Ripasso-angular-esame-di-maturita/frontend/src/app/services/cart-service.ts'; // <-- assicurati che il percorso sia giusto!
 
 @Component({
   imports: [RouterLink, CurrencyPipe],
@@ -11,6 +12,7 @@ import { Gioco } from '../models/gioco'; // controlla il percorso
   templateUrl: './dettaglio-gioco.html',
 })
 export class DettaglioGioco implements OnInit {
+  cart = inject(CartService);
   private route = inject(ActivatedRoute);
   private service = inject(GiocoService);
 

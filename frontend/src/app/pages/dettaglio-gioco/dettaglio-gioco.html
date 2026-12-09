@@ -1,1 +1,19 @@
-<p>dettaglio-gioco works!</p>
+@if (loading()) {
+  <p>Caricamento…</p>
+} @else if (errore()) {
+  <p>{{ errore() }}</p>
+  <a routerLink="/">Torna alla lista</a>
+} @else if (gioco(); as g) {
+  <div class="dettaglio">
+    <h2>{{ g.nome }}</h2>
+    
+    <!-- Se nel tuo model Gioco hai altri campi (es. descrizione, genere, immagine), aggiungili qui -->
+    <!-- <p>{{ g.descrizione }}</p> -->
+
+    <p>Prezzo: {{ g.prezzo_scontato | currency:'EUR' }}</p>
+
+    <button (click)="cart.aggiungi(g)">Aggiungi al carrello</button>
+    <br><br>
+    <a routerLink="/">Torna ai giochi</a>
+  </div>
+}
