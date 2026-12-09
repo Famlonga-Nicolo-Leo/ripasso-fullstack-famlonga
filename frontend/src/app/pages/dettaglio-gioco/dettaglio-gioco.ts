@@ -1,9 +1,9 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
-import { GiocoService } from '../services/gioco-service'; // controlla il percorso
-import { Gioco } from '../models/gioco'; // controlla il percorso
-import { CartService } from '/workspaces/Ripasso-angular-esame-di-maturita/frontend/src/app/services/cart-service.ts'; // <-- assicurati che il percorso sia giusto!
+import { GiocoService } from '../../services/gioco-service';
+import type { Gioco } from '../../services/prodotto';
+import { CartService } from '../../services/cart-service';
 
 @Component({
   imports: [RouterLink, CurrencyPipe],

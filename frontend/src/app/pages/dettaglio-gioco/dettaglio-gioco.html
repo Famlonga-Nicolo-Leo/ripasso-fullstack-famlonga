@@ -10,7 +10,7 @@
     <!-- Se nel tuo model Gioco hai altri campi (es. descrizione, genere, immagine), aggiungili qui -->
     <!-- <p>{{ g.descrizione }}</p> -->
 
-    <p>Prezzo: {{ g.prezzo_scontato | currency:'EUR' }}</p>
+    <p>Prezzo (IVA inclusa): {{ g.prezzo_ivato | currency:'EUR' }}</p>
 
     <button (click)="cart.aggiungi(g)">Aggiungi al carrello</button>
     <br><br>

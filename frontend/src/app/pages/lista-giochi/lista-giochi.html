@@ -6,7 +6,7 @@
   @for (p of giochi(); track p.id) {
     <div class="card">
       <h3>{{ p.nome }}</h3>
-      <p>{{ p.prezzo_scontato | currency:'EUR' }}</p>
+      <p>Prezzo (IVA inclusa): {{ p.prezzo_ivato | currency:'EUR' }}</p>
       <a [routerLink]="['/gioco', p.id]">Vedi dettaglio</a>
       
       <!-- Aggiungi il bottone qui dentro -->

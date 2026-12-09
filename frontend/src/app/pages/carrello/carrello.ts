@@ -1,4 +1,16 @@
-imports: [FormsModule, CurrencyPipe], …
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CurrencyPipe } from '@angular/common';
+import { CartService } from '../../services/cart-service';
+import { GiocoService } from '../../services/gioco-service';
+
+@Component({
+  selector: 'app-carrello',
+  imports: [FormsModule, CurrencyPipe],
+  templateUrl: './carrello.html',
+  styleUrl: './carrello.css',
+})
+
 export class Carrello {
   cart = inject(CartService);
   private service = inject(GiocoService);
@@ -9,7 +21,7 @@ export class Carrello {
     this.service.creaOrdine({
         cliente: this.cliente,
         totale: this.cart.totale,
-        giochi: this.cart.giochi.map(p => p.id)  // solo gli id
+        prodotti: this.cart.giochi.map(p => p.id)
       })
       .subscribe({
         next: r => { this.esito.set('Ordine n. ' + r.id);

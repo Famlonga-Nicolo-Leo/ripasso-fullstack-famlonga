@@ -1,5 +1,5 @@
 @for (p of cart.giochi; track $index) {
-  <p>{{ p.nome }} – {{ p.prezzo_scontato | currency:'EUR' }}</p>
+  <p>{{ p.nome }} – {{ p.prezzo_ivato | currency:'EUR' }}</p>
 } @empty { <p>Carrello vuoto</p> }
 <p>Totale: {{ cart.totale | currency:'EUR' }}</p>
 <input [(ngModel)]="cliente" placeholder="Cognome">

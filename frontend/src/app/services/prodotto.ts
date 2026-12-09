@@ -1,8 +1,14 @@
-TypeScript
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Prodotto } from '../models/prodotto.model';
+
+export interface Gioco {
+  id: number;
+  nome: string;
+  prezzo: number;
+  prezzo_ivato: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class ProdottoService {

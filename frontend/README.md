@@ -12,6 +12,16 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Backend in Codespaces
+
+Start the Flask backend from the repository root in a separate terminal:
+
+```bash
+flask --app backend/app.py run --host 127.0.0.1 --port 5000
+```
+
+`ng serve` forwards `/api` requests to this local backend using `proxy.conf.json`. The backend port does not need to be public when accessing the API through the frontend.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
